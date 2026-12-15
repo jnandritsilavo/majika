@@ -1,79 +1,56 @@
+# MAJIKA: Automated Mail Merge to Word and PDF
 
-# Publipostage Automatisé - Word et PDF
+A VBA program that runs a mail merge from an Excel data source and a Word template, and generates one Word document and one PDF file for each record.
 
-Ce programme VBA permet d'effectuer un publipostage automatisé à partir de fichiers Excel et Word, générant des documents Word et PDF pour chaque enregistrement dans la source de données. Il utilise un modèle de document Word (`MODELY`) et une source de données Excel (`LISITRA`).
+## How it works
 
-## Prérequis
+The program uses a Word template (`MODELY`) and an Excel data source (`LISITRA`). For every row of the data source it fills the template, then saves the result as a Word document, a PDF file, or both.
 
-Pour que le programme fonctionne, assurez-vous de disposer des éléments suivants :
-1. Un fichier Word nommé `MODELY`, qui servira de modèle de document pour le publipostage.
-2. Un fichier Excel nommé `LISITRA`, qui contiendra les données pour le publipostage.
-3. Deux dossiers :
-   - `MAJIKA_PDF` pour stocker les fichiers PDF générés.
-   - `MAJIKA_WORD` pour stocker les fichiers Word générés.
+## Repository contents
 
-## Compétences Requises
+| File | Description |
+|---|---|
+| `majika.cls` | VBA class module with the macros |
+| `MODELY.doc` | Word template used for the mail merge |
+| `LISITRA.xls` | Excel data source |
+| `Logique.png` | Diagram of the program logic |
+| `PRESENTATION.mp4` | Project presentation video |
+| `Activer Mode DEVELOPPEUR.mp4` | How to enable the Developer tab |
+| `Lancer LES MACROS.mp4` | How to run the macros |
 
-Pour manipuler le programme et adapter les fonctionnalités selon les besoins, il est recommandé d'avoir les compétences suivantes :
+## Prerequisites
 
-1. **Microsoft Word et Excel** :
-   - Compréhension du publipostage dans Word, notamment l'importation de données et l'utilisation de modèles.
-   - Organisation des données dans Excel pour servir de source de données fiable.
+- Microsoft Word and Microsoft Excel with macros enabled.
+- The Word template `MODELY` and the Excel data source `LISITRA`.
+- Two output folders next to the files:
+  - `MAJIKA_WORD` for the generated Word files.
+  - `MAJIKA_PDF` for the generated PDF files.
 
-2. **Programmation en VBA (Visual Basic for Applications)** :
-   - Connaissances de base en macros, notamment leur création, exécution, et modification.
-   - Compétences dans l’utilisation des boucles, des variables et de la manipulation des objets comme `Document` et `MailMergeDataSource`.
-   - Familiarité avec les méthodes de gestion de fichiers en VBA pour enregistrer et manipuler des documents (Word, PDF).
+The data source must contain at least two columns, because the name of each generated file is built from the values of those fields.
 
-3. **Organisation de fichiers et dossiers** :
-   - Capacité à organiser les dossiers et fichiers (dossiers `MAJIKA_PDF` et `MAJIKA_WORD`) pour stocker les fichiers générés.
+## Macros
 
-4. **Débogage VBA** :
-   - Compétence dans l'utilisation de la fenêtre de débogage (`Debug.Print`) pour vérifier les valeurs des variables et résoudre les erreurs éventuelles.
+| Macro | Purpose |
+|---|---|
+| `Enregistrer_Word` | Generates a Word document for each record and saves it in `MAJIKA_WORD` |
+| `Enregistrer_Pdf` | Generates a document for each record and saves it as PDF in `MAJIKA_PDF` |
 
-5. **Automatisation de tâches** :
-   - Savoir exploiter les fonctionnalités de Microsoft Office pour automatiser des tâches répétitives, afin de gagner du temps et minimiser les erreurs humaines.
+## Usage
 
-### Compétences recommandées pour un usage avancé
-- **Gestion de chemins dynamiques** : Pouvoir adapter le code pour des chemins de sauvegarde variés.
-- **Gestion d'erreurs en VBA** : Connaître les techniques de gestion des erreurs pour éviter les interruptions de script.
+1. Place the template and the data source in the same folder as the code.
+2. Create the `MAJIKA_WORD` and `MAJIKA_PDF` folders in that same folder.
+3. Run `Enregistrer_Word` or `Enregistrer_Pdf`, depending on the type of file you want to generate.
 
-## Fonctionnalités
+The program counts the records of the data source automatically and displays a message when processing is complete.
 
-Le programme est constitué de deux sous-programmes :
+## Skills useful to adapt the program
 
-- **Enregistrer_Word** : génère un document Word pour chaque enregistrement de la source de données et le sauvegarde dans le dossier `MAJIKA_WORD`.
-- **Enregistrer_Pdf** : génère un document Word pour chaque enregistrement et l'enregistre au format PDF dans le dossier `MAJIKA_PDF`.
+- Word mail merge: data import and templates.
+- Excel: clean, reliable data sources.
+- VBA: macros, loops, variables, and the `Document` and `MailMergeDataSource` objects.
+- File handling in VBA to save Word and PDF documents, including dynamic save paths.
+- Error handling and debugging with `Debug.Print`.
 
-## Utilisation
+## Author
 
-1. Placez les fichiers `MODELY.docx` et `LISITRA.xlsx` dans le même répertoire que ce code.
-2. Créez les dossiers `MAJIKA_WORD` et `MAJIKA_PDF` dans le même répertoire.
-3. Exécutez les macros `Enregistrer_Word` et `Enregistrer_Pdf` selon le type de fichier que vous souhaitez générer.
-
-## Code VBA
-
-Le code utilise des champs de données dans `LISITRA` pour nommer les documents générés. Assurez-vous que `LISITRA` contient au moins deux colonnes pour que le nom de fichier se compose des données de ces champs.
-
-### Exemple de structure des macros
-
-```vba
-Sub Enregistrer_Word()
-    ' Déclaration des variables
-    ' Code pour générer et enregistrer les fichiers Word
-End Sub
-
-Sub Enregistrer_Pdf()
-    ' Déclaration des variables
-    ' Code pour générer et enregistrer les fichiers PDF
-End Sub
-```
-
-## Notes
-
-- Le programme vérifie automatiquement le nombre d'enregistrements dans la source de données Excel.
-- Après la génération des documents, un message indique la fin du traitement.
-
-## Auteurs
-
-JEAN NARIVELO
+Jean Narivelo
