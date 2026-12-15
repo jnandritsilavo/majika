@@ -40,6 +40,8 @@ Sub Enregistrer_Word()
 
     ' Récupération du chemin du document actif pour créer un dossier de destination
     outputPath = oDoc.Path & "\MAJIKA_WORD\" ' Dossier de sauvegarde pour les fichiers Word
+    ' Crée le dossier de sortie s'il n'existe pas encore
+    If Dir(outputPath, vbDirectory) = "" Then MkDir Left(outputPath, Len(outputPath) - 1)
 
     ' Récupération du nombre d'enregistrements dans la source de données
     iR = oDoc.MailMerge.DataSource.RecordCount
@@ -88,6 +90,8 @@ Sub Enregistrer_Pdf()
 
     ' Récupération du chemin du document actif pour créer un dossier de destination
     outputPath = oDoc.Path & "\MAJIKA_PDF\" ' Dossier de sauvegarde pour les fichiers PDF
+    ' Crée le dossier de sortie s'il n'existe pas encore
+    If Dir(outputPath, vbDirectory) = "" Then MkDir Left(outputPath, Len(outputPath) - 1)
 
     ' Récupération du nombre d'enregistrements dans la source de données
     iR = oDoc.MailMerge.DataSource.RecordCount

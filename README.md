@@ -22,7 +22,7 @@ The program uses a Word template (`MODELY`) and an Excel data source (`LISITRA`)
 
 - Microsoft Word and Microsoft Excel with macros enabled.
 - The Word template `MODELY` and the Excel data source `LISITRA`.
-- Two output folders next to the files:
+- Two output folders next to the files, created automatically by the macros if they are missing:
   - `MAJIKA_WORD` for the generated Word files.
   - `MAJIKA_PDF` for the generated PDF files.
 
@@ -38,8 +38,7 @@ The data source must contain at least two columns, because the name of each gene
 ## Usage
 
 1. Place the template and the data source in the same folder as the code.
-2. Create the `MAJIKA_WORD` and `MAJIKA_PDF` folders in that same folder.
-3. Run `Enregistrer_Word` or `Enregistrer_Pdf`, depending on the type of file you want to generate.
+2. Run `Enregistrer_Word` or `Enregistrer_Pdf`, depending on the type of file you want to generate.
 
 The program counts the records of the data source automatically and displays a message when processing is complete.
 
