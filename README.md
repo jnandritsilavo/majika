@@ -53,3 +53,7 @@ The program counts the records of the data source automatically and displays a m
 ## Author
 
 Jean Narivelo
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
